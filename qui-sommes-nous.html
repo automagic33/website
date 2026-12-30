@@ -1,869 +1,352 @@
 <!DOCTYPE html>
-<html lang="fr" xmlns="http://www.w3.org/1999/html">
+<html lang="fr">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>À propos — AutoMagic 33 · Detailing Auto Gironde</title>
-  <meta name="description" content="AutoMagic 33 : passionné d'automobile lancé à 18 ans, detailing professionnel à domicile en Gironde. Produits pro, service soigné, intervention sur toute la Gironde." />
+  <meta name="description" content="AutoMagic 33 : micro-entreprise d’esthétique automobile lancée à 18 ans à Cestas. Intervention à domicile et en atelier en Gironde avec des produits professionnels." />
   <link rel="canonical" href="https://automagic33.com/qui-sommes-nous.html" />
+  <meta name="theme-color" content="#080808" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/img/favicon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/img/apple-touch-icon.png" />
   <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="AutoMagic 33" />
   <meta property="og:url" content="https://automagic33.com/qui-sommes-nous.html" />
-  <meta property="og:title" content="À propos — AutoMagic 33" />
-  <meta property="og:description" content="Passionné par l'automobile, lancé à 18 ans pour offrir un detailing professionnel à domicile en Gironde." />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,800;1,800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
-  <link rel="icon" type="image/png" href="favicon.png" sizes="192x192">
-
-  <style>
-    /* ── PAGE WRAPPER ── */
-    .apropos-page {
-      background: var(--surface);
-      border-top: 1px solid var(--border);
-    }
-
-    /* ── HERO SECTION ── */
-    .ap-hero {
-      position: relative;
-      padding: 9rem 4rem 6rem;
-      overflow: hidden;
-      display: flex;
-      align-items: flex-end;
-    }
-    .ap-hero-bg {
-      position: absolute;
-      inset: 0;
-      background:
-        radial-gradient(ellipse 70% 80% at 100% 0%, rgba(255,214,0,0.06) 0%, transparent 65%),
-        radial-gradient(ellipse 50% 50% at 0% 100%, rgba(255,214,0,0.04) 0%, transparent 60%);
-    }
-    .ap-hero-lines {
-      position: absolute;
-      inset: 0;
-      background-image:
-        linear-gradient(to right, rgba(255,255,255,0.025) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(255,255,255,0.025) 1px, transparent 1px);
-      background-size: 80px 80px;
-      mask-image: radial-gradient(ellipse 100% 100% at 100% 0%, black 20%, transparent 70%);
-    }
-    .ap-hero-inner {
-      max-width: 1100px;
-      margin: 0 auto;
-      width: 100%;
-      position: relative;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 4rem;
-      align-items: end;
-    }
-    .ap-hero-left {}
-    .ap-hero-label {
-      font-size: 0.7rem;
-      letter-spacing: 0.3em;
-      text-transform: uppercase;
-      color: var(--gold);
-      font-weight: 500;
-      margin-bottom: 1.2rem;
-      display: flex;
-      align-items: center;
-      gap: 0.7rem;
-    }
-    .ap-hero-label::before {
-      content: '';
-      width: 28px;
-      height: 1px;
-      background: var(--gold);
-      opacity: 0.6;
-    }
-    .ap-hero-title {
-      font-family: 'Montserrat', sans-serif;
-      font-weight: 800;
-      font-style: italic;
-      font-size: clamp(3rem, 6vw, 5.5rem);
-      line-height: 0.92;
-      letter-spacing: 0.01em;
-      color: var(--text);
-      margin-bottom: 2rem;
-    }
-    .ap-hero-title em {
-      color: var(--gold);
-      font-style: italic;
-    }
-    .ap-hero-desc {
-      color: var(--muted);
-      font-weight: 300;
-      font-size: 1rem;
-      line-height: 1.75;
-      max-width: 420px;
-    }
-    .ap-hero-desc strong {
-      color: var(--text);
-      font-weight: 500;
-    }
-    .ap-hero-right {
-      display: flex;
-      flex-direction: column;
-      gap: 1rem;
-      padding-bottom: 0.5rem;
-    }
-    .ap-kpi-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 1rem;
-    }
-    .ap-kpi {
-      background: var(--surface2);
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 1.4rem 1.5rem;
-      position: relative;
-      overflow: hidden;
-      transition: border-color 0.25s;
-    }
-    .ap-kpi::before {
-      content: '';
-      position: absolute;
-      top: 0; left: 0;
-      width: 3px;
-      height: 100%;
-      background: var(--gold);
-      opacity: 0.5;
-    }
-    .ap-kpi:hover { border-color: rgba(255,214,0,0.25); }
-    .ap-kpi-val {
-      font-family: 'Montserrat', sans-serif;
-      font-weight: 800;
-      font-style: italic;
-      font-size: 2.2rem;
-      color: var(--gold);
-      line-height: 1;
-      margin-bottom: 0.3rem;
-    }
-    .ap-kpi-label {
-      font-size: 0.75rem;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--muted);
-    }
-
-    /* ── DIVIDER ── */
-    .ap-divider {
-      height: 1px;
-      background: linear-gradient(to right, transparent, var(--border) 30%, var(--border) 70%, transparent);
-      margin: 0 4rem;
-    }
-
-    /* ── HISTOIRE SECTION ── */
-    .ap-story {
-      padding: 5rem 4rem;
-      max-width: calc(1100px + 8rem);
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: 1fr 2fr;
-      gap: 5rem;
-      align-items: start;
-    }
-    .ap-story-aside {
-      position: sticky;
-      top: 100px;
-    }
-    .ap-section-num {
-      font-family: 'Montserrat', sans-serif;
-      font-weight: 800;
-      font-style: italic;
-      font-size: 5rem;
-      color: rgba(255,214,0,0.08);
-      line-height: 1;
-      margin-bottom: 0.5rem;
-      letter-spacing: -0.02em;
-    }
-    .ap-section-label {
-      font-size: 0.7rem;
-      letter-spacing: 0.25em;
-      text-transform: uppercase;
-      color: var(--gold);
-      font-weight: 500;
-    }
-    .ap-story-body {
-      padding-top: 0.5rem;
-    }
-    .ap-story-body h2 {
-      font-family: 'Montserrat', sans-serif;
-      font-weight: 800;
-      font-style: italic;
-      font-size: clamp(1.8rem, 3vw, 2.6rem);
-      line-height: 1.05;
-      margin-bottom: 1.5rem;
-      color: var(--text);
-    }
-    .ap-story-body p {
-      color: var(--muted);
-      font-weight: 300;
-      line-height: 1.8;
-      font-size: 0.97rem;
-      margin-bottom: 1.2rem;
-    }
-    .ap-story-body p strong {
-      color: var(--text);
-      font-weight: 500;
-    }
-    .ap-story-body p:last-child { margin-bottom: 0; }
-
-    /* ── PROCESS SECTION ── */
-    .ap-process {
-      padding: 5rem 4rem;
-      background: var(--black);
-      border-top: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
-    }
-    .ap-process-inner {
-      max-width: 1100px;
-      margin: 0 auto;
-    }
-    .ap-process-header {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 3rem;
-      align-items: end;
-      margin-bottom: 3.5rem;
-    }
-    .ap-process-header h2 {
-      font-family: 'Montserrat', sans-serif;
-      font-weight: 800;
-      font-style: italic;
-      font-size: clamp(2rem, 4vw, 3.2rem);
-      line-height: 1;
-      color: var(--text);
-    }
-    .ap-process-header p {
-      color: var(--muted);
-      font-weight: 300;
-      font-size: 0.95rem;
-      line-height: 1.75;
-    }
-    .ap-steps {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 0;
-      position: relative;
-    }
-    .ap-steps::before {
-      content: '';
-      position: absolute;
-      top: 28px;
-      left: calc(12.5% + 16px);
-      right: calc(12.5% + 16px);
-      height: 1px;
-      background: linear-gradient(to right, var(--gold) 0%, rgba(255,214,0,0.15) 100%);
-    }
-    .ap-step {
-      padding: 0 1.5rem;
-      position: relative;
-    }
-    .ap-step:first-child { padding-left: 0; }
-    .ap-step:last-child { padding-right: 0; }
-    .ap-step-dot {
-      width: 56px;
-      height: 56px;
-      border-radius: 50%;
-      border: 1px solid var(--gold);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin-bottom: 1.5rem;
-      background: var(--black);
-      position: relative;
-      z-index: 1;
-      font-size: 1.2rem;
-    }
-    .ap-step-num {
-      position: absolute;
-      top: -8px;
-      right: -8px;
-      width: 20px;
-      height: 20px;
-      background: var(--gold);
-      border-radius: 50%;
-      color: #000;
-      font-family: 'Montserrat', sans-serif;
-      font-weight: 800;
-      font-size: 0.6rem;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .ap-step-title {
-      font-weight: 600;
-      font-size: 0.9rem;
-      color: var(--text);
-      margin-bottom: 0.5rem;
-      letter-spacing: 0.02em;
-    }
-    .ap-step-desc {
-      font-size: 0.82rem;
-      color: var(--muted);
-      line-height: 1.65;
-      font-weight: 300;
-    }
-
-    /* ── ENGAGEMENTS SECTION ── */
-    .ap-engagements {
-      padding: 5rem 4rem;
-      max-width: calc(1100px + 8rem);
-      margin: 0 auto;
-    }
-    .ap-eng-header {
-      margin-bottom: 3rem;
-    }
-    .ap-eng-header h2 {
-      font-family: 'Montserrat', sans-serif;
-      font-weight: 800;
-      font-style: italic;
-      font-size: clamp(2rem, 4vw, 3.2rem);
-      line-height: 1;
-      color: var(--text);
-      margin-top: 0.5rem;
-    }
-    .ap-eng-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 1.5px;
-      background: var(--border);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      overflow: hidden;
-    }
-    .ap-eng-card {
-      background: var(--surface);
-      padding: 2rem 2rem 2.2rem;
-      transition: background 0.2s;
-    }
-    .ap-eng-card:hover { background: var(--surface2); }
-    .ap-eng-icon {
-      font-size: 1.6rem;
-      margin-bottom: 1rem;
-      color: var(--gold);
-    }
-    .ap-eng-icon svg { width: 28px; height: 28px; }
-    .ap-eng-title {
-      font-weight: 600;
-      font-size: 0.95rem;
-      color: var(--text);
-      margin-bottom: 0.6rem;
-      letter-spacing: 0.02em;
-    }
-    .ap-eng-text {
-      font-size: 0.84rem;
-      color: var(--muted);
-      line-height: 1.7;
-      font-weight: 300;
-    }
-
-    /* ── ZONE SECTION ── */
-    .ap-zone {
-      padding: 5rem 4rem;
-      background: var(--black);
-      border-top: 1px solid var(--border);
-    }
-    .ap-zone-inner {
-      max-width: 1100px;
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 5rem;
-      align-items: center;
-    }
-    .ap-zone-left h2 {
-      font-family: 'Montserrat', sans-serif;
-      font-weight: 800;
-      font-style: italic;
-      font-size: clamp(2rem, 3.5vw, 3rem);
-      line-height: 1;
-      margin-bottom: 1.2rem;
-      color: var(--text);
-    }
-    .ap-zone-left p {
-      color: var(--muted);
-      font-weight: 300;
-      font-size: 0.95rem;
-      line-height: 1.8;
-      margin-bottom: 1rem;
-    }
-    .ap-zone-left p:last-of-type { margin-bottom: 2rem; }
-    .ap-zone-map {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 2.5rem;
-      position: relative;
-      overflow: hidden;
-    }
-    .ap-zone-map::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: radial-gradient(ellipse 80% 80% at 50% 50%, rgba(255,214,0,0.04) 0%, transparent 70%);
-    }
-    .ap-map-visual {
-      width: 100%;
-      aspect-ratio: 4/3;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      position: relative;
-    }
-    .ap-map-gironde {
-      width: 140px;
-      height: 160px;
-      position: relative;
-    }
-    .ap-map-pulse {
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      width: 12px;
-      height: 12px;
-      background: var(--gold);
-      border-radius: 50%;
-    }
-    .ap-map-pulse::before,
-    .ap-map-pulse::after {
-      content: '';
-      position: absolute;
-      inset: -4px;
-      border: 1px solid var(--gold);
-      border-radius: 50%;
-      animation: pulse-ring 2.5s ease-out infinite;
-      opacity: 0;
-    }
-    .ap-map-pulse::after { animation-delay: 1.2s; }
-    @keyframes pulse-ring {
-      0%   { transform: scale(0.6); opacity: 0.8; }
-      100% { transform: scale(3.5); opacity: 0; }
-    }
-    .ap-map-ring {
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      border: 1px dashed rgba(255,214,0,0.2);
-      border-radius: 50%;
-    }
-    .ap-map-ring-1 { width: 80px; height: 80px; }
-    .ap-map-ring-2 { width: 140px; height: 140px; animation: pulse-ring 2.5s ease-out 0.6s infinite; opacity: 0.2; }
-    .ap-map-label {
-      position: absolute;
-      bottom: 1.5rem;
-      left: 50%;
-      transform: translateX(-50%);
-      font-size: 0.7rem;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: var(--gold);
-      white-space: nowrap;
-      font-weight: 500;
-    }
-    .ap-zone-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-      margin-top: 1.5rem;
-    }
-    .ap-zone-tag {
-      font-size: 0.75rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--muted);
-      background: var(--surface2);
-      border: 1px solid var(--border);
-      border-radius: 100px;
-      padding: 0.3rem 0.9rem;
-    }
-
-    /* ── CTA SECTION ── */
-    .ap-cta {
-      padding: 5rem 4rem;
-      text-align: center;
-      border-top: 1px solid var(--border);
-      background: var(--surface);
-    }
-    .ap-cta-inner {
-      max-width: 600px;
-      margin: 0 auto;
-    }
-    .ap-cta h2 {
-      font-family: 'Montserrat', sans-serif;
-      font-weight: 800;
-      font-style: italic;
-      font-size: clamp(2rem, 4vw, 3.5rem);
-      line-height: 0.95;
-      margin-bottom: 1.2rem;
-      color: var(--text);
-    }
-    .ap-cta h2 em { color: var(--gold); }
-    .ap-cta p {
-      color: var(--muted);
-      font-weight: 300;
-      font-size: 0.95rem;
-      line-height: 1.75;
-      margin-bottom: 2.5rem;
-    }
-    .ap-cta-btns {
-      display: flex;
-      gap: 1rem;
-      justify-content: center;
-      flex-wrap: wrap;
-    }
-
-    /* ── RESPONSIVE ── */
-    @media (max-width: 900px) {
-      .ap-hero { padding: 8rem 2rem 4rem; }
-      .ap-hero-inner { grid-template-columns: 1fr; gap: 2.5rem; }
-      .ap-hero-right { display: none; }
-      .ap-story { padding: 4rem 2rem; grid-template-columns: 1fr; gap: 1.5rem; }
-      .ap-story-aside { position: static; display: flex; align-items: center; gap: 1rem; }
-      .ap-section-num { font-size: 3rem; margin-bottom: 0; }
-      .ap-process { padding: 4rem 2rem; }
-      .ap-process-header { grid-template-columns: 1fr; gap: 1rem; margin-bottom: 2.5rem; }
-      .ap-steps { grid-template-columns: 1fr 1fr; gap: 2rem; }
-      .ap-steps::before { display: none; }
-      .ap-step { padding: 0; }
-      .ap-engagements { padding: 4rem 2rem; }
-      .ap-zone { padding: 4rem 2rem; }
-      .ap-zone-inner { grid-template-columns: 1fr; gap: 2.5rem; }
-      .ap-divider { margin: 0 2rem; }
-      .ap-cta { padding: 4rem 2rem; }
-    }
-    @media (max-width: 540px) {
-      .ap-kpi-row { grid-template-columns: 1fr; }
-      .ap-hero-title { font-size: 2.6rem; }
-
-      /* Engagements : 2×3 compact */
-      .ap-engagements { padding: 3rem 1.2rem; }
-      .ap-eng-grid { grid-template-columns: repeat(2, 1fr); gap: 1px; }
-      .ap-eng-card { padding: 1.1rem 0.9rem 1.2rem; }
-      .ap-eng-icon { margin-bottom: 0.5rem; font-size: 1.2rem; }
-      .ap-eng-icon svg { width: 20px; height: 20px; }
-      .ap-eng-title { font-size: 0.78rem; margin-bottom: 0.3rem; }
-      .ap-eng-text { font-size: 0.72rem; line-height: 1.5; }
-
-      /* Process : liste compacte verticale */
-      .ap-process { padding: 3rem 1.2rem; }
-      .ap-steps { grid-template-columns: 1fr; gap: 0; }
-      .ap-steps::before { display: none; }
-      .ap-step {
-        display: flex;
-        align-items: flex-start;
-        gap: 1rem;
-        padding: 0.9rem 0;
-        border-bottom: 1px solid var(--border);
+  <meta property="og:title" content="À propos — AutoMagic 33 · Detailing Auto Gironde" />
+  <meta property="og:description" content="AutoMagic 33 : micro-entreprise d’esthétique automobile lancée à 18 ans à Cestas. Intervention à domicile et en atelier en Gironde avec des produits professionnels." />
+  <meta property="og:locale" content="fr_FR" />
+  <meta property="og:image" content="https://automagic33.com/assets/img/og-cover.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="AutoMagic 33 — Esthétique automobile à domicile à Bordeaux et en Gironde" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="À propos — AutoMagic 33 · Detailing Auto Gironde" />
+  <meta name="twitter:description" content="AutoMagic 33 : micro-entreprise d’esthétique automobile lancée à 18 ans à Cestas. Intervention à domicile et en atelier en Gironde avec des produits professionnels." />
+  <meta name="twitter:image" content="https://automagic33.com/assets/img/og-cover.jpg" />
+  <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/montserrat-italic-latin.woff2" crossorigin />
+  <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/dm-sans-latin.woff2" crossorigin />
+  <link rel="stylesheet" href="/assets/css/base.css?v=7" />
+  <link rel="stylesheet" href="/assets/css/pages.css?v=9" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Accueil",
+          "item": "https://automagic33.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "À propos",
+          "item": "https://automagic33.com/qui-sommes-nous.html"
+        }
+      ]
+    },
+    {
+      "@type": "AboutPage",
+      "name": "À propos d'AutoMagic 33",
+      "url": "https://automagic33.com/qui-sommes-nous.html",
+      "mainEntity": {
+        "@type": "LocalBusiness",
+        "name": "AutoMagic 33",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Cestas",
+          "postalCode": "33610",
+          "addressRegion": "Gironde",
+          "addressCountry": "FR"
+        }
       }
-      .ap-step:last-child { border-bottom: none; }
-      .ap-step-dot {
-        width: 40px; height: 40px;
-        flex-shrink: 0;
-        margin-bottom: 0;
-        font-size: 1rem;
-      }
-      .ap-step-dot svg { width: 16px; height: 16px; }
-      .ap-step-num { top: -6px; right: -6px; width: 16px; height: 16px; font-size: 0.5rem; }
-      .ap-step-title { font-size: 0.85rem; margin-bottom: 0.2rem; }
-      .ap-step-desc { font-size: 0.75rem; line-height: 1.5; }
     }
-  </style>
+  ]
+}
+  </script>
 </head>
 <body>
-
-<!-- NAVIGATION -->
-<nav id="navbar">
-  <a href="index.html" class="nav-logo"><img src="logo.png" alt="AutoMagic 33" class="nav-logo-img"><span class="nav-logo-sep"></span>AutoMagic</a>
+<a href="#main-content" class="skip-link">Aller au contenu principal</a>
+<header>
+  <nav id="navbar" aria-label="Navigation principale">
+    <a href="/" class="nav-logo">
+      <picture>
+        <source srcset="/assets/img/logo.webp" type="image/webp" />
+        <img src="/assets/img/logo.png" alt="Logo AutoMagic 33" class="nav-logo-img" width="30" height="30" />
+      </picture>
+      <span class="nav-logo-sep" aria-hidden="true"></span>
+      <span>AutoMagic</span>
+    </a>
     <ul class="nav-links">
-    <li><a href="qui-sommes-nous.html" class="nav-active">À propos</a></li>
-    <li><a href="galerie.html">Galerie</a></li>
-    <li class="nav-dropdown-parent">
-      <a href="tarifs.html" class="nav-dropdown-trigger">Tarifs <svg class="drop-arrow" width="10" height="6" viewBox="0 0 10 6" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></a>
-      <div class="nav-dropdown">
-        <a href="tarifs.html#nettoyage"><span class="drop-bullet"></span>Nettoyage &amp; Detailing</a>
-        <a href="tarifs.html#renovation"><span class="drop-bullet"></span>Rénovation de phares</a>
-        <a href="tarifs.html#vitres"><span class="drop-bullet"></span>Vitres teintées</a>
-        <a href="tarifs.html#deflocage"><span class="drop-bullet"></span>Déflocage &amp; désiglage</a>
-        <a href="tarifs.html#cieldetoit"><span class="drop-bullet"></span>Ciel de toit</a>
-        <a href="tarifs.html#personnalisation"><span class="drop-bullet"></span>Personnalisation</a>
-      </div>
-    </li>
-    <li><a href="faq.html">FAQ</a></li>
-    <li><a href="contact.html">Contact</a></li>
-    <li><a href="rendez-vous.html" class="nav-cta">Rendez-vous</a></li>
-  </ul>
-  <button class="burger" id="burger" aria-label="Ouvrir le menu"><span></span><span></span><span></span></button>
-</nav>
-<div class="mobile-nav" id="mobileNav">
-  <a href="qui-sommes-nous.html" class="nav-active">À propos</a>
-  <a href="galerie.html">Galerie</a>
-  <a href="tarifs.html">Tarifs</a>
-  <a href="faq.html">FAQ</a>
-  <a href="contact.html">Contact</a>
-  <a href="rendez-vous.html">Rendez-vous</a>
-</div>
+      <li><a href="/qui-sommes-nous.html" class="nav-active" aria-current="page">À propos</a></li>
+      <li><a href="/galerie.html">Galerie</a></li>
+      <li class="nav-dropdown-parent">
+        <a href="/tarifs.html" class="nav-dropdown-trigger" aria-haspopup="true" aria-expanded="false">Tarifs <svg class="drop-arrow" viewBox="0 0 10 6" fill="none" aria-hidden="true"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></a>
+        <div class="nav-dropdown" aria-label="Catégories de prestations">
+          <a href="/tarifs.html#nettoyage"><span class="drop-bullet" aria-hidden="true"></span>Nettoyage &amp; Detailing</a>
+          <a href="/tarifs.html#renovation"><span class="drop-bullet" aria-hidden="true"></span>Rénovation de phares</a>
+          <a href="/tarifs.html#vitres"><span class="drop-bullet" aria-hidden="true"></span>Vitres teintées</a>
+          <a href="/tarifs.html#deflocage"><span class="drop-bullet" aria-hidden="true"></span>Déflocage &amp; désiglage</a>
+          <a href="/tarifs.html#cieldetoit"><span class="drop-bullet" aria-hidden="true"></span>Ciel de toit</a>
+          <a href="/tarifs.html#personnalisation"><span class="drop-bullet" aria-hidden="true"></span>Personnalisation</a>
+        </div>
+      </li>
+      <li><a href="/faq.html">FAQ</a></li>
+      <li><a href="/contact.html">Contact</a></li>
+      <li><a href="/rendez-vous.html" class="nav-cta">Rendez-vous</a></li>
+    </ul>
+    <button type="button" class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="mobileNav">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+  <nav class="mobile-nav" id="mobileNav" aria-label="Navigation mobile">
+    <a href="/qui-sommes-nous.html" class="nav-active" aria-current="page">À propos</a>
+    <a href="/galerie.html">Galerie</a>
+    <a href="/tarifs.html">Tarifs</a>
+    <a href="/faq.html">FAQ</a>
+    <a href="/contact.html">Contact</a>
+    <a href="/rendez-vous.html">Prendre rendez-vous</a>
+  </nav>
+</header>
 
-<main class="apropos-page">
-
-  <!-- ── HERO ── -->
+<main id="main-content" class="inner-page">
   <section class="ap-hero">
-    <div class="ap-hero-bg"></div>
-    <div class="ap-hero-lines"></div>
+    <div class="ap-hero-bg" aria-hidden="true"></div>
+    <div class="hero-lines" aria-hidden="true"></div>
     <div class="ap-hero-inner">
-      <div class="ap-hero-left reveal">
-        <div class="ap-hero-label">AutoMagic 33 — Gironde</div>
-        <h1 class="ap-hero-title">
-          Votre voiture,<br>
-          <em>chez vous.</em><br>
-        </h1>
-        <p class="ap-hero-desc">
-          <strong>Passionné d'automobile depuis toujours</strong>, j'ai lancé AutoMagic à 18 ans avec une conviction simple : chaque véhicule mérite un soin qui lui est particulier et entièrement conforme aux attentes de nos clients.
-        </p>
+      <div class="reveal">
+        <p class="section-label">AutoMagic 33 — Gironde</p>
+        <h1 class="ap-hero-title">Votre voiture,<br><em>chez vous.</em></h1>
+        <p class="ap-hero-desc"><strong>Passionné d'automobile depuis toujours</strong>, j'ai lancé AutoMagic à 18 ans avec une conviction simple : chaque véhicule mérite un soin précis et conforme à vos attentes.</p>
       </div>
-      <div class="ap-hero-right reveal">
-        <div class="ap-kpi-row">
-          <div class="ap-kpi">
-            <div class="ap-kpi-val">100%</div>
-            <div class="ap-kpi-label">À domicile</div>
-          </div>
-          <div class="ap-kpi">
-            <div class="ap-kpi-val">Pro</div>
-            <div class="ap-kpi-label">Produits professionnels</div>
-          </div>
+      <div class="ap-kpi-grid reveal">
+        <div class="ap-kpi">
+          <div class="ap-kpi-val">Domicile</div>
+          <div class="ap-kpi-label">&amp; en atelier</div>
         </div>
-        <div class="ap-kpi-row">
-          <div class="ap-kpi">
-            <div class="ap-kpi-val">★★★★★</div>
-            <div class="ap-kpi-label">Service personnalisé</div>
-          </div>
-          <div class="ap-kpi">
-            <div class="ap-kpi-val">33</div>
-            <div class="ap-kpi-label">Bordeaux et alentours</div>
-          </div>
+        <div class="ap-kpi">
+          <div class="ap-kpi-val">Pro</div>
+          <div class="ap-kpi-label">Produits professionnels</div>
         </div>
-          </div>
+        <div class="ap-kpi">
+          <div class="ap-kpi-val">5,0 / 5</div>
+          <div class="ap-kpi-label">11 avis Google</div>
+        </div>
+        <div class="ap-kpi">
+          <div class="ap-kpi-val">33</div>
+          <div class="ap-kpi-label">Bordeaux &amp; alentours</div>
         </div>
       </div>
     </div>
   </section>
 
-  <div class="ap-divider"></div>
-
-  <!-- ── HISTOIRE ── -->
   <section class="ap-story">
-    <div class="ap-story-aside reveal">
-      <div class="ap-section-num">01</div>
-      <div class="ap-section-label">Notre histoire</div>
+    <div class="reveal">
+      <div class="ap-section-num" aria-hidden="true">01</div>
+      <p class="ap-section-label">Notre histoire</p>
     </div>
     <div class="ap-story-body reveal">
       <h2>Une passion devenue métier</h2>
-      <p>L'histoire d'<strong>AutoMagic 33</strong> est née d'une passion pour les véhicules irréprochables et d'une volonté simple : vous faciliter la vie. À 18 ans, j'ai fait le pari de créer un service qui s'adapte à votre quotidien, en apportant <strong>l'exigence d'un professionnel directement à votre domicile</strong>, partout en Gironde.</p>
-
-      <p>Notre mission est claire : <strong>prendre soin de votre véhicule sans que vous ayez à vous déplacer ni à perdre du temps</strong>.</p>
-
-      <p>Pour redonner à votre voiture son éclat d'origine ou la transformer, nous vous proposons des prestations <strong> haut de gamme</strong> et <strong>sur-mesure</strong>.</p>
-
-      <p>Notre objectif premier vis-à-vis de vous ? Vous offrir une tranquillité d'esprit totale. Chaque voiture est <strong>unique,</strong> c'est pourquoi nous sommes à votre écoute pour comprendre vos attentes spécifiques. Nous utilisons uniquement des <strong>produits et techniques de pointe</strong> testés et approuvés par de nombreux spécialistes afin de vous garantir un résultat inégalable.</p>
-
-      <p>Chez AutoMagic 33, nous n'avons qu'une seule philosophie : <strong>La maîtrise du moindre détail fait toute la différence.</strong></p>
+      <p>L'histoire d'<strong>AutoMagic 33</strong> est née d'une passion pour les véhicules impeccables et d'une envie concrète : vous faire gagner du temps. À 18 ans, j'ai créé un service qui s'adapte à votre quotidien, en apportant <strong>le soin d'un professionnel directement à votre domicile</strong> en Gironde.</p>
+      <p>Notre mission est claire : <strong>prendre soin de votre véhicule sans vous imposer de déplacement</strong> pour le nettoyage, la rénovation de phares et le déflocage, et vous accueillir dans notre atelier pour les prestations qui demandent un local dédié.</p>
+      <p>Chaque voiture est évaluée individuellement selon son état réel et vos attentes. Nous travaillons uniquement avec des <strong>produits et techniques professionnels</strong> adaptés à chaque surface : carrosserie, jantes, plastiques, textiles et cuirs.</p>
+      <p>Notre philosophie tient en une phrase : <strong>la maîtrise du détail fait toute la différence.</strong></p>
     </div>
   </section>
 
-  <!-- ── COMMENT ÇA MARCHE ── -->
   <section class="ap-process">
     <div class="ap-process-inner">
       <div class="ap-process-header reveal">
         <div>
-          <div class="ap-section-label" style="margin-bottom:0.8rem;">02 — Le service</div>
+          <p class="ap-section-label">02 — Le service</p>
           <h2>Comment ça se passe</h2>
         </div>
-        <p>Du premier contact à la remise des clés, tout est pensé pour être simple et sans friction. Vous ne bougez pas.</p>
+        <p>Du premier contact à la remise des clés, les étapes sont simples et transparentes.</p>
       </div>
       <div class="ap-steps reveal">
         <div class="ap-step">
           <div class="ap-step-dot">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><line x1="9" y1="12" x2="15" y2="12"/><line x1="9" y1="16" x2="13" y2="16"/></svg>
-            <span class="ap-step-num">1</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><line x1="9" y1="12" x2="15" y2="12"/><line x1="9" y1="16" x2="13" y2="16"/></svg>
+            <span class="ap-step-num" aria-hidden="true">1</span>
           </div>
-          <div class="ap-step-title">Prise de contact</div>
-          <div class="ap-step-desc">Remplissez le formulaire ou appelez nous directement. Nous définissons ensemble la prestation et le créneau qui vous convient.</div>
+          <h3 class="ap-step-title">Prise de contact</h3>
+          <p class="ap-step-desc">Remplissez le formulaire ou appelez-nous directement. Nous définissons la prestation et le créneau qui vous conviennent.</p>
         </div>
         <div class="ap-step">
           <div class="ap-step-dot">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-            <span class="ap-step-num">2</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            <span class="ap-step-num" aria-hidden="true">2</span>
           </div>
-          <div class="ap-step-title">Intervention à domicile</div>
-          <div class="ap-step-desc">Nous nous déplaçons avec tout le matériel nécessaire. Aucun déplacement de votre côté — il faut juste un accès à l'électricité.</div>
+          <h3 class="ap-step-title">Domicile ou atelier</h3>
+          <p class="ap-step-desc">Nous venons avec tout le matériel (électricité requise à domicile), ou vous déposez votre véhicule à notre atelier.</p>
         </div>
         <div class="ap-step">
           <div class="ap-step-dot">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-            <span class="ap-step-num">3</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <span class="ap-step-num" aria-hidden="true">3</span>
           </div>
-          <div class="ap-step-title">Traitement soigné</div>
-          <div class="ap-step-desc">Chaque prestation est réalisée avec des produits professionnels et les techniques adaptées à votre véhicule.</div>
+          <h3 class="ap-step-title">Traitement soigné</h3>
+          <p class="ap-step-desc">Chaque prestation est réalisée avec des produits professionnels et les techniques adaptées à votre véhicule.</p>
         </div>
         <div class="ap-step">
           <div class="ap-step-dot">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg>
-            <span class="ap-step-num">4</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+            <span class="ap-step-num" aria-hidden="true">4</span>
           </div>
-          <div class="ap-step-title">Résultat garanti</div>
-          <div class="ap-step-desc">Nous ne repartons pas tant que le résultat n'est pas parfait. Votre satisfaction est notre priorité absolue.</div>
+          <h3 class="ap-step-title">Contrôle final</h3>
+          <p class="ap-step-desc">Nous vérifions chaque zone avec vous avant de repartir pour garantir un résultat net.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ── ENGAGEMENTS ── -->
   <section class="ap-engagements">
-    <div class="ap-eng-header reveal">
-      <div class="ap-section-label">03 — Nos engagements</div>
-      <h2>Ce qui nous distingue</h2>
-    </div>
-    <div class="ap-eng-grid reveal">
-      <div class="ap-eng-card">
-        <div class="ap-eng-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9,22 9,12 15,12 15,22"/></svg></div>
-        <div class="ap-eng-title">Intervention à domicile</div>
-        <div class="ap-eng-text">Nous nous déplaçons chez vous, sur votre lieu de travail ou partout en Gironde. Votre temps est précieux — ne le perdez pas à vous déplacer.</div>
+    <div class="ap-eng-inner">
+      <div class="ap-eng-header reveal">
+        <p class="ap-section-label">03 — Nos engagements</p>
+        <h2>Ce qui nous distingue</h2>
       </div>
-      <div class="ap-eng-card">
-        <div class="ap-eng-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"/></svg></div>
-        <div class="ap-eng-title">Produits professionnels</div>
-        <div class="ap-eng-text">Uniquement des produits de qualité supérieure, soigneusement sélectionnés pour leur efficacité et leur respect de votre véhicule et de l'environnement.</div>
-      </div>
-      <div class="ap-eng-card">
-        <div class="ap-eng-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></div>
-        <div class="ap-eng-title">Service personnalisé</div>
-        <div class="ap-eng-text">Pas de prestation générique. Chaque véhicule est évalué individuellement pour adapter le traitement à son état réel et à vos attentes.</div>
-      </div>
-      <div class="ap-eng-card">
-        <div class="ap-eng-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
-        <div class="ap-eng-title">Transparence totale</div>
-        <div class="ap-eng-text">Les tarifs sont affichés clairement. Pour les prestations sur devis, l'estimation est gratuite et sans engagement. Aucune surprise.</div>
-      </div>
-      <div class="ap-eng-card">
-        <div class="ap-eng-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div>
-        <div class="ap-eng-title">Réactivité</div>
-        <div class="ap-eng-text">Prise de contact rapide, créneau flexible. Nous nous adaptons à votre agenda, pas l'inverse.</div>
-      </div>
-      <div class="ap-eng-card">
-        <div class="ap-eng-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg></div>
-        <div class="ap-eng-title">En développement constant</div>
-        <div class="ap-eng-text">Nouvelles prestations, nouvelles techniques, nouvelles zones couvertes. AutoMagic 33 est en constante évolution pour mieux vous servir.</div>
+      <div class="ap-eng-grid reveal">
+        <div class="ap-eng-card">
+          <div class="ap-eng-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9,22 9,12 15,12 15,22"/></svg></div>
+          <h3 class="ap-eng-title">Intervention à domicile</h3>
+          <p class="ap-eng-text">Nous nous déplaçons chez vous ou sur votre lieu de travail en Gironde pour les prestations mobiles.</p>
+        </div>
+        <div class="ap-eng-card">
+          <div class="ap-eng-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"/></svg></div>
+          <h3 class="ap-eng-title">Produits professionnels</h3>
+          <p class="ap-eng-text">Sélection de produits professionnels neutres et adaptés à chaque surface pour préserver le vernis et les selleries.</p>
+        </div>
+        <div class="ap-eng-card">
+          <div class="ap-eng-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></div>
+          <h3 class="ap-eng-title">Service personnalisé</h3>
+          <p class="ap-eng-text">Chaque véhicule est évalué individuellement pour adapter le traitement à son état réel et à vos attentes.</p>
+        </div>
+        <div class="ap-eng-card">
+          <div class="ap-eng-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
+          <h3 class="ap-eng-title">Transparence totale</h3>
+          <p class="ap-eng-text">Tarifs affichés clairement. Pour les prestations sur devis, l'estimation est gratuite et sans engagement.</p>
+        </div>
+        <div class="ap-eng-card">
+          <div class="ap-eng-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div>
+          <h3 class="ap-eng-title">Réactivité</h3>
+          <p class="ap-eng-text">Réponse sous 24h et créneaux flexibles adaptés à votre emploi du temps.</p>
+        </div>
+        <div class="ap-eng-card">
+          <div class="ap-eng-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg></div>
+          <h3 class="ap-eng-title">En développement constant</h3>
+          <p class="ap-eng-text">Nouvelles prestations et nouvelles techniques pour mieux répondre aux besoins des conducteurs girondins.</p>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- ── ZONE ── -->
   <section class="ap-zone">
     <div class="ap-zone-inner">
       <div class="ap-zone-left reveal">
-        <div class="ap-section-label" style="margin-bottom:0.8rem;">04 — Zone d'intervention</div>
-        <h2>Gironde &amp; environs</h2>
-        <p>
-          Basés à Cestas, nous intervenons sur l'ensemble du département de la Gironde — Bordeaux et sa métropole, le Bassin d'Arcachon et au-delà.
-        </p>
-        <p>
-          Pour les prestations situées à plus de 20 km de notre secteur, un supplément de 5 €/20 km s'applique. Un déplacement hors Gironde est possible sur devis.
-        </p>
-        <a href="rendez-vous.html" class="btn-primary">Prendre rendez-vous</a>
+        <p class="ap-section-label">04 — Zone d'intervention</p>
+        <h2>Bordeaux, Gironde &amp; Bassin d'Arcachon</h2>
+        <p>Basés à Cestas (33610), nous nous déplaçons sur Bordeaux et sa métropole, le Bassin d'Arcachon et dans de nombreuses autres villes et communes de Gironde — seuls les principaux secteurs sont listés ci-dessous.</p>
+        <p>Déplacement offert dans un rayon de 20 km autour de Cestas, puis 5 € par tranche de 20 km supplémentaires. Un acompte peut être demandé pour les longs déplacements. Intervention hors Gironde possible sur devis.</p>
+        <a href="/rendez-vous.html" class="btn-primary">Prendre rendez-vous</a>
         <div class="ap-zone-tags">
           <span class="ap-zone-tag">Bordeaux</span>
           <span class="ap-zone-tag">Mérignac</span>
           <span class="ap-zone-tag">Pessac</span>
           <span class="ap-zone-tag">Cestas</span>
           <span class="ap-zone-tag">Gradignan</span>
-          <span class="ap-zone-tag">Arcachon</span>
+          <span class="ap-zone-tag">Talence</span>
+          <span class="ap-zone-tag">Bassin d'Arcachon</span>
           <span class="ap-zone-tag">Cenon</span>
           <span class="ap-zone-tag">Libourne</span>
-          <span class="ap-zone-tag"><strong>Et bien plus...</strong></span>
+          <span class="ap-zone-tag ap-zone-tag--more">+ nombreuses autres communes</span>
         </div>
       </div>
-      <div class="ap-zone-map reveal">
-        <div class="ap-map-visual">
-          <div style="position:relative; display:flex; align-items:center; justify-content:center;">
-            <svg width="220" height="240" viewBox="0 0 220 240" fill="none" xmlns="http://www.w3.org/2000/svg" style="opacity:0.18;">
-              <path d="M60 10 L80 8 L105 15 L130 12 L155 20 L170 38 L178 60 L175 85 L185 108 L180 132 L170 158 L158 178 L140 198 L118 215 L98 220 L78 210 L60 195 L45 175 L35 152 L30 128 L32 104 L28 80 L35 58 L48 38 Z" fill="rgba(255,214,0,0.6)" stroke="rgba(255,214,0,0.4)" stroke-width="1.5"/>
-            </svg>
-            <div class="ap-map-ring ap-map-ring-1"></div>
-            <div class="ap-map-ring ap-map-ring-2"></div>
-            <div class="ap-map-pulse"></div>
-          </div>
-          <div class="ap-map-label">Gironde · 33</div>
-        </div>
+      <div class="ap-map-visual reveal" aria-hidden="true">
+        <svg width="200" height="218" viewBox="0 0 220 240" fill="none">
+          <path d="M60 10 L80 8 L105 15 L130 12 L155 20 L170 38 L178 60 L175 85 L185 108 L180 132 L170 158 L158 178 L140 198 L118 215 L98 220 L78 210 L60 195 L45 175 L35 152 L30 128 L32 104 L28 80 L35 58 L48 38 Z" fill="rgba(255,214,0,0.12)" stroke="rgba(255,214,0,0.55)" stroke-width="2"/>
+          <circle cx="98" cy="128" r="7" fill="#FFD600"/>
+          <circle cx="98" cy="128" r="18" stroke="#FFD600" stroke-opacity="0.45" stroke-width="1.5"/>
+        </svg>
+        <div class="ap-map-label">Gironde · 33</div>
       </div>
     </div>
   </section>
 
-  <!-- ── CTA ── -->
   <section class="ap-cta">
-    <div class="ap-cta-inner reveal">
+    <div class="reveal">
       <h2>Prêt à redonner<br><em>vie à votre auto ?</em></h2>
-      <p>Prenez rendez-vous en ligne en 2 minutes. Vous serez rapidement recontacté afin de confirmer votre prestation.</p>
+      <p>Prenez rendez-vous en ligne en 2 minutes. Vous serez recontacté rapidement pour confirmer votre prestation.</p>
       <div class="ap-cta-btns">
-        <a href="rendez-vous.html" class="btn-primary">Prendre rendez-vous</a>
-        <a href="tarifs.html" class="btn-outline">Voir les tarifs</a>
+        <a href="/rendez-vous.html" class="btn-primary">Prendre rendez-vous</a>
+        <a href="/tarifs.html" class="btn-outline">Voir les tarifs</a>
       </div>
     </div>
   </section>
-
 </main>
 
-<!-- FOOTER -->
 <footer>
   <div class="footer-main">
     <div class="footer-brand">
-      <a href="index.html"><img src="logo.png" alt="AutoMagic 33" class="footer-logo-img"></a><a href="index.html" class="footer-logo">AutoMagic</a>
-      <p class="footer-tagline">Esthétique automobile à domicile en Gironde. Detailing, rénovation, personnalisation.</p>
-      <span class="footer-badge">✦ Gironde · 33</span>
+      <a href="/" class="footer-brand-link">
+        <picture>
+          <source srcset="/assets/img/logo.webp" type="image/webp" />
+          <img src="/assets/img/logo.png" alt="Logo AutoMagic 33" class="footer-logo-img" width="44" height="44" loading="lazy" />
+        </picture>
+        <span class="footer-logo">AutoMagic</span>
+      </a>
+      <p class="footer-tagline">Esthétique automobile à domicile et en atelier en Gironde. Detailing, rénovation, personnalisation.</p>
+      <span class="footer-badge">Gironde · 33</span>
     </div>
     <div class="footer-col">
       <div class="footer-col-title">Navigation</div>
-      <a href="index.html">Accueil</a>
-      <a href="qui-sommes-nous.html">À propos</a>
-      <a href="galerie.html">Galerie</a>
-      <a href="tarifs.html">Tarifs</a>
-      <a href="faq.html">FAQ</a>
-      <a href="contact.html">Contact</a>
-      <a href="rendez-vous.html">Prendre rendez-vous</a>
+      <a href="/">Accueil</a>
+      <a href="/qui-sommes-nous.html">À propos</a>
+      <a href="/galerie.html">Galerie</a>
+      <a href="/tarifs.html">Tarifs</a>
+      <a href="/faq.html">FAQ</a>
+      <a href="/contact.html">Contact</a>
+      <a href="/rendez-vous.html">Prendre rendez-vous</a>
     </div>
     <div class="footer-col">
       <div class="footer-col-title">Prestations</div>
-      <a href="tarifs.html#nettoyage">Nettoyage &amp; Detailing</a>
-      <a href="tarifs.html#renovation">Rénovation de phares</a>
-      <a href="tarifs.html#vitres">Vitres teintées</a>
-      <a href="tarifs.html#deflocage">Déflocage &amp; désiglage</a>
-      <a href="tarifs.html#cieldetoit">Ciel de toit</a>
-      <a href="tarifs.html#personnalisation">Personnalisation</a>
+      <a href="/nettoyage-voiture-domicile-bordeaux.html">Nettoyage &amp; Detailing</a>
+      <a href="/renovation-phares-bordeaux.html">Rénovation de phares</a>
+      <a href="/vitres-teintees-gironde.html">Vitres teintées</a>
+      <a href="/deflocage-vehicule-bordeaux.html">Déflocage &amp; désiglage</a>
+      <a href="/ciel-de-toit-gironde.html">Ciel de toit</a>
+      <a href="/personnalisation-auto-gironde.html">Personnalisation</a>
     </div>
     <div class="footer-col">
       <div class="footer-col-title">Contact</div>
       <a href="tel:0764436728">07 64 43 67 28</a>
       <a href="mailto:33automagic@gmail.com">33automagic@gmail.com</a>
-      <a href="https://www.instagram.com/automagic_33/" target="_blank" rel="noopener">Instagram</a>
-      <a href="https://www.tiktok.com/@automagic33" target="_blank" rel="noopener">TikTok</a>
-      <a href="https://www.facebook.com/people/Auto-Magic/61582766131972/" target="_blank" rel="noopener">Facebook</a>
-      <a href="https://maps.app.goo.gl/5RrxEkA9PpwBNwDk7" target="_blank" rel="noopener">Google Maps</a>
+      <a href="https://www.instagram.com/automagic_33/" target="_blank" rel="noopener noreferrer">Instagram</a>
+      <a href="https://www.tiktok.com/@automagic33" target="_blank" rel="noopener noreferrer">TikTok</a>
+      <a href="https://www.facebook.com/people/Auto-Magic/61582766131972/" target="_blank" rel="noopener noreferrer">Facebook</a>
+      <a href="https://maps.app.goo.gl/5RrxEkA9PpwBNwDk7" target="_blank" rel="noopener noreferrer">Google Maps</a>
     </div>
   </div>
   <div class="footer-bottom">
-    <span class="footer-copy">© 2026 AutoMagic 33 · Cestas, Gironde</span>
+    <span class="footer-copy">© 2026 AutoMagic 33 · Cestas, Gironde · SIRET 10630125200016</span>
     <div class="footer-bottom-links">
-      <a href="mentions-legales.html">Mentions légales</a>
-      <a href="politique-confidentialite.html">Confidentialité</a>
-      <a href="cgv.html">CGV</a>
-      <a href="sitemap.xml">Plan du site</a>
+      <a href="/mentions-legales.html">Mentions légales</a>
+      <a href="/politique-confidentialite.html">Confidentialité</a>
+      <a href="/cgv.html">CGV</a>
+      <a href="/sitemap.xml">Plan du site</a>
     </div>
   </div>
 </footer>
-
-<script src="main.js"></script>
+<div class="mobile-sticky-bar" aria-label="Actions rapides">
+  <a href="tel:0764436728" class="msb-call"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.41 2 2 0 0 1 3.6 1.21h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.95a16 16 0 0 0 6 6l.95-.95a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 21.5 16.92z"/></svg>Appeler</a>
+  <a href="/rendez-vous.html" class="msb-rdv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>Prendre RDV</a>
+</div>
+<script src="/assets/js/main.js?v=7" defer></script>
 </body>
 </html>
