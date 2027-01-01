@@ -43,6 +43,9 @@
   tabs.forEach((tab, index) => {
     tab.addEventListener('click', () => {
       activateTab(tab.dataset.tab, { updateUrl: true });
+      if (window.AM33Stats && typeof window.AM33Stats.trackEvent === 'function') {
+        window.AM33Stats.trackEvent('tarif_tab', { tab: tab.dataset.tab });
+      }
     });
 
     tab.addEventListener('keydown', (e) => {

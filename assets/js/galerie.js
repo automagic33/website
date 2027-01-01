@@ -32,6 +32,9 @@
           ? `${visibleCount} réalisations affichées.`
           : `${visibleCount} réalisation affichée.`;
       }
+      if (window.AM33Stats && typeof window.AM33Stats.trackEvent === 'function') {
+        window.AM33Stats.trackEvent('gallery_filter', { filter });
+      }
     });
   });
 

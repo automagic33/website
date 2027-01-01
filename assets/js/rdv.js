@@ -600,6 +600,11 @@
       });
       const json = await res.json();
       if (res.ok && json.success) {
+        if (window.AM33Stats && typeof window.AM33Stats.trackEvent === 'function') {
+          const cats = getCategories();
+          const selectedCats = Object.keys(cats).filter((k) => cats[k]);
+          window.AM33Stats.trackEvent('rdv_submit', { categories: selectedCats, hasPhotos: selectedPhotos.length > 0 });
+        }
         form.classList.add('is-hidden');
         if (successPhotosNote) {
           successPhotosNote.classList.toggle('is-hidden', !photoUploadFailed);
