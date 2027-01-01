@@ -556,6 +556,71 @@
     return { urls, hadFailure };
   }
 
+  const RDV_API_URL = (
+    window.location.hostname === 'localhost' ||
+    window.location.hostname === '127.0.0.1' ||
+    window.location.hostname === 'automagic33.cloud.run' ||
+    window.location.hostname.endsWith('.run.app')
+  )
+    ? '/api/rdv'
+    : 'https://automagic33.cloud.run/api/rdv';
+
+  function collectLeadPayload(photoUrls) {
+    const val = (id) => {
+      const el = document.getElementById(id);
+      return el ? String(el.value || '').trim() : '';
+    };
+    const cats = getCategories();
+    const selectedCats = Object.keys(cats).filter((k) => cats[k]);
+    const options = [];
+    if (optionsSection) {
+      optionsSection.querySelectorAll('input[type="checkbox"]:checked').forEach((cb) => {
+        if (cb.value) options.push(String(cb.value));
+      });
+    }
+    const eauCbEl = form.querySelector('input[name="acces_eau"]');
+    const botCb = form.querySelector('input[name="botcheck"]');
+    return {
+      prenom: val('prenom'),
+      nom: val('nom'),
+      telephone: val('telephone'),
+      email: val('email'),
+      adresse: val('adresse'),
+      vehicule: val('vehicule'),
+      dateSouhaitee: val('date'),
+      categories: selectedCats,
+      formule: cats.nettoyage ? val('nettoyage_formule') : '',
+      options: cats.nettoyage ? options : [],
+      detailsDevis: val('details_devis'),
+      detailsImprevu: val('details_imprevu'),
+      accesElectricite: Boolean(elecCb && elecCb.checked),
+      accesEau: Boolean(eauCbEl && eauCbEl.checked),
+      message: val('message'),
+      decouverte: val('decouverte'),
+      photoUrls: Array.isArray(photoUrls) ? photoUrls : [],
+      botcheck: Boolean(botCb && botCb.checked)
+    };
+  }
+
+  async function mirrorLeadToCloud(payload) {
+    const controller = typeof AbortController === 'function' ? new AbortController() : null;
+    const timer = controller ? window.setTimeout(() => controller.abort(), 4500) : null;
+    try {
+      await fetch(RDV_API_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
+        body: JSON.stringify(payload),
+        keepalive: true,
+        credentials: 'omit',
+        signal: controller ? controller.signal : undefined
+      });
+    } catch {
+      // Ne bloque jamais la confirmation client : l'email Web3Forms reste prioritaire
+    } finally {
+      if (timer) window.clearTimeout(timer);
+    }
+  }
+
   // Submit handler (no blocking alert())
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
@@ -569,12 +634,15 @@
     submitBtn.disabled = true;
     const originalText = submitBtn.textContent;
     let photoUploadFailed = false;
+    let uploadedUrls = [];
 
     try {
       const data = new FormData(form);
+      data.set('panel_gestion', 'https://automagic33.cloud.run/admin#rdv');
 
       if (selectedPhotos.length > 0) {
         const { urls, hadFailure } = await uploadSelectedPhotos();
+        uploadedUrls = urls;
         photoUploadFailed = hadFailure;
         if (urls.length > 0) {
           const summary = urls.map((u, i) => `Photo ${i + 1} : ${u}`).join('\n');
@@ -600,6 +668,7 @@
       });
       const json = await res.json();
       if (res.ok && json.success) {
+        await mirrorLeadToCloud(collectLeadPayload(uploadedUrls));
         if (window.AM33Stats && typeof window.AM33Stats.trackEvent === 'function') {
           const cats = getCategories();
           const selectedCats = Object.keys(cats).filter((k) => cats[k]);
